@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Check visa</title>
+<meta name="description" content="Check visa — eVisa Moldova" />
+<link rel="icon" https://res.cloudinary.com/gk2gfqxt/image/upload/v1797353432/New_Project_1.png" />
+<style>
+/* ============================================================
+   eVisa "Check visa" — faithful port of the user's design
+   ============================================================ */
+
+/* RESET & BASICS */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #fff;
+  color: #333;
+  font-size: 12px;
+}
+a {
+  text-decoration: none;
+}
+.container {
+  width: 960px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+header {
+  background: url("data:image/png;base64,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") no-repeat top left;
+  background-size: 100% 100%;
+  height: 165px;
+  position: relative;
+  color: white;
+  overflow: hidden;
+}
+.header-content {
+  display: flex;
+  align-items: center;
+  padding: 25px 20px 0 20px;
+  position: relative;
+  z-index: 2;
+}
+.logo-left {
+  width: 65px;
+  height: 75px;
+  background: url("https://res.cloudinary.com/gk2gfqxt/image/upload/v1797353432/New_Project_1.png") no-repeat center center;
+  background-size: contain;
+  margin-right: 15px;
+}
+.header-text h1 {
+  font-size: 14px;
+  margin: 0;
+  font-weight: normal;
+  line-height: 1.3;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+.header-right {
+  margin-left: auto;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.flags img {
+  height: 12px;
+  width: auto;
+  margin-left: 5px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.logo-right img {
+  height: 85px;
+  display: block;
+}
+
+/* NAVIGATION */
+.nav-bar-container {
+  background-color: #3571ba;
+  border-top: 1px solid #5aa1d6;
+  margin-top: -30px;
+  position: relative;
+  z-index: 5;
+}
+.nav-links {
+  display: flex;
+  width: 960px;
+  margin: 0 auto;
+}
+.nav-links a {
+  color: white;
+  font-size: 11px;
+  padding: 8px 12px;
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+  display: block;
+  font-weight: bold;
+}
+.nav-links a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.nav-links a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+}
+.nav-links a.start::before {
+  background-color: #f0ad4e;
+}
+.nav-links a.need::before {
+  background-color: #6f42c1;
+}
+.nav-links a.apply::before {
+  background-color: #aeb43d;
+}
+.nav-links a.continue::before {
+  background-color: #5bc0de;
+}
+.nav-links a.status::before {
+  background-color: #d9534f;
+}
+.nav-links a.check::before {
+  background-color: #f0ad4e;
+}
+
+/* CONTENT LAYOUT */
+.page-title-mini {
+  padding: 5px 0;
+  font-size: 11px;
+}
+.separator {
+  border-top: 1px dashed #2e6da4;
+  margin: 10px 0 20px 0;
+  width: 100%;
+}
+.content-wrapper {
+  display: flex;
+  gap: 15px;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 190px;
+  flex-shrink: 0;
+}
+.info-box {
+  border: 1px solid #000;
+  background-color: #f0f0f0;
+}
+.info-header {
+  background-color: #f0f0f0;
+  padding: 5px;
+  font-size: 11px;
+  font-weight: bold;
+  border-bottom: 1px solid #000;
+  text-align: center;
+}
+.info-content {
+  padding: 10px;
+  text-align: center;
+  background-color: #fff;
+}
+.btn-info {
+  display: block;
+  width: 100%;
+  padding: 8px 0;
+  background: linear-gradient(to bottom, #5d9cd8, #3b7cbd);
+  color: white;
+  text-align: center;
+  border: 1px solid #2e6da4;
+  border-radius: 3px;
+  font-size: 11px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  line-height: 1.3;
+}
+.btn-info:hover {
+  background: linear-gradient(to bottom, #4a8ccc, #2f6cae);
+}
+
+/* MAIN FORM AREA */
+.main-area {
+  flex-grow: 1;
+}
+.section-header {
+  font-weight: bold;
+  font-size: 12px;
+  margin-bottom: 2px;
+  color: #000;
+}
+.section-line {
+  border-top: 1px solid #b0b0b0;
+  margin-bottom: 0;
+  height: 1px;
+}
+
+/* FORM CONTAINER */
+.form-container {
+  border: 1px solid #b0b0b0;
+  background-color: #dceef0;
+  min-height: 400px;
+  display: flex;
+}
+
+.form-left {
+  padding: 15px;
+  width: 280px;
+  border-right: 1px dotted #ccc;
+}
+.form-right {
+  flex-grow: 1;
+  padding: 15px;
+  position: relative;
+  min-height: 400px;
+}
+
+.form-group {
+  margin-bottom: 10px;
+}
+label {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 12px;
+  color: #000;
+}
+input[type="text"] {
+  width: 250px;
+  padding: 3px;
+  border: 1px solid #777;
+  background: #fff;
+}
+input[type="text"]:focus {
+  outline: 1px solid #2e6da4;
+}
+
+/* CAPTCHA STYLING */
+.captcha-box {
+  width: 180px;
+  height: 60px;
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 0px solid #bcd3e8;
+  background-color: #cfe6f2;
+  background-image: radial-gradient(circle, rgba(0, 90, 200, 0.15) 1px, transparent 1px),
+    radial-gradient(circle, rgba(0, 90, 200, 0.12) 1px, transparent 1px),
+    radial-gradient(circle, rgba(0, 90, 200, 0.08) 1px, transparent 1px);
+  background-size: 12px 6px, 10px 10px, 14px 14px;
+  background-position: 0 0, 5px 3px, 3px 7px;
+}
+.captcha-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    20deg,
+    rgba(0, 120, 255, 0.06),
+    rgba(0, 120, 255, 0.06) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+  mix-blend-mode: overlay;
+  opacity: 0.3;
+}
+.captcha-text {
+  font-family: "Courier New", monospace;
+  font-size: 32px;
+  font-weight: bold;
+  color: #578ce5;
+  letter-spacing: 5px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(3deg) skewX(-6deg);
+  z-index: 5;
+  user-select: none;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8), -1px -1px 1px rgba(0, 0, 0, 0.1);
+  opacity: 0.4;
+  filter: blur(0.2px) contrast(1.1);
+}
+
+.refresh-link {
+  display: block;
+  margin-bottom: 10px;
+  color: #0000ff;
+  text-decoration: underline;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.btn-check {
+  margin-top: 15px;
+  background: linear-gradient(to bottom, #5c8fc2 0%, #467bb0 50%, #3b6eac 100%);
+  border: 1px solid #2b5680;
+  color: white;
+  padding: 6px 0;
+  width: 100%;
+  max-width: 255px;
+  text-align: center;
+  font-size: 13px;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+}
+.btn-check:hover {
+  background: linear-gradient(to bottom, #4477aa, #5c8fc2);
+}
+.btn-check:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* MESSAGES IN RESULT AREA */
+.initial-message {
+  color: #666;
+  text-align: center;
+  margin-top: 50px;
+}
+.result-error {
+  color: red;
+  text-align: center;
+  margin-top: 50px;
+}
+
+/* LOADING ANIMATION */
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 10;
+  border-radius: 0 4px 4px 0;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #3065a5;
+  border-top: 5px solid #f0ad4e;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+.loading-text {
+  font-size: 16px;
+  color: #3065a5;
+  font-weight: bold;
+}
+
+.loading-subtext {
+  font-size: 12px;
+  color: #666;
+  margin-top: 5px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* === VISA RESULT CARD STYLING === */
+.visa-result-card {
+  padding: 0;
+  font-family: Arial, sans-serif;
+  color: #000;
+  width: 100%;
+  box-sizing: border-box;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Top Section: Photo + Personal Details */
+.result-top-section {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 5px;
+}
+
+/* Photo Column */
+.photo-col-wrapper {
+  margin-right: 20px;
+  flex-shrink: 0;
+}
+.visa-photo {
+  width: 150px;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  background-color: #fff;
+  border: 1px solid #999;
+}
+.photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 14px;
+  background-color: #eee;
+}
+
+/* Personal Details Column */
+.personal-details-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 5px;
+}
+
+.detail-row {
+  margin-bottom: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.lbl {
+  font-weight: normal;
+  color: #333;
+}
+.val {
+  font-weight: bold;
+  margin-left: 5px;
+  color: #000;
+}
+
+/* Bottom Section - Visa Status & Validity */
+.result-bottom-section {
+  display: block;
+  margin-top: 10px;
+  margin-left: 170px;
+}
+
+.status-row {
+  color: red;
+  font-weight: bold;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.validity-row {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.bold-label {
+  font-weight: bold;
+  color: #000;
+}
+
+.search-info {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #555;
+  border-top: 1px dashed #999;
+  padding-top: 10px;
+}
+
+/* FOOTER */
+footer {
+  margin-top: 20px;
+  border-top: 1px solid #000;
+  padding-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  color: #bbb;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+footer a {
+  color: #0000ff;
+  text-decoration: underline;
+}
+.version {
+  color: #ccc;
+}
+.email {
+  color: #666;
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="page-title-mini">Check visa</div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-content">
+      <div class="logo-left"></div>
+      <div class="header-text">
+        <h1>
+          Ministry of foreign affairs and european integration
+          <br />
+          of the republic of moldova
+        </h1>
+      </div>
+      <div class="header-right">
+        <div class="flags">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA0MCI+CiAgPCEtLSBNb2xkb3ZhIGZsYWcgKHBhc3NpdmUvZGltbWVkIHN0YXRlKSAtLT4KICA8cmVjdCB3aWR0aD0iMjAiIGhlaWdodD0iNDAiIGZpbGw9IiM2YjdmOTUiLz4KICA8cmVjdCB4PSIyMCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjYjNhOTdjIi8+CiAgPHJlY3QgeD0iNDAiIHdpZHRoPSIyMCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzlhN2E3YSIvPgogIDxyZWN0IHdpZHRoPSI2MCIgaGVpZ2h0PSI0MCIgZmlsbD0iI2Y1ZjVmNSIgb3BhY2l0eT0iMC4yNSIvPgo8L3N2Zz4K" alt="MD" />
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA0MCI+CiAgPCEtLSBVbmlvbiBKYWNrIChzaW1wbGlmaWVkKSAtLT4KICA8cmVjdCB3aWR0aD0iNjAiIGhlaWdodD0iNDAiIGZpbGw9IiMwMTIxNjkiLz4KICA8cGF0aCBkPSJNMCwwIEw2MCw0MCBNNjAsMCBMMCw0MCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8cGF0aCBkPSJNMCwwIEw2MCw0MCBNNjAsMCBMMCw0MCIgc3Ryb2tlPSIjQzgxMDJFIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMzAsMCBWNDAgTTAsMjAgSDYwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMTMiLz4KICA8cGF0aCBkPSJNMzAsMCBWNDAgTTAsMjAgSDYwIiBzdHJva2U9IiNDODEwMkUiIHN0cm9rZS13aWR0aD0iNyIvPgo8L3N2Zz4K" alt="UK" />
+        </div>
+        <div class="logo-right">
+          <img src="https://www.evisa.gov.md/Images/eVisa.png" alt="Visa Moldova" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <div class="nav-bar-container">
+    <div class="container">
+      <nav class="nav-links">
+        <a href="https://www.evisa.gov.md/Home/Index" class="start">START</a>
+        <a href="https://www.mfa.gov.md/ro/content/regimul-de-vize" class="need">DO I NEED A VISA?</a>
+        <a href="https://www.evisa.gov.md/VisaFile/Inregistrare" class="apply">APPLY NOW</a>
+        <a href="https://www.evisa.gov.md/VisaFile/Continua" class="continue">CONTINUE APPLICATION</a>
+        <a href="https://www.evisa.gov.md/VisaFile/Verifica" class="status">CHECK YOUR APPLICATION STATUS</a>
+        <a href="#" class="check">CHECK VISA</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- PAGE BODY -->
+  <div class="container" style="margin-top: 0">
+    <div class="separator"></div>
+
+    <div class="content-wrapper">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="info-box">
+          <div class="info-header">Things you should know</div>
+          <div class="info-content">
+            <a href="https://www.evisa.gov.md/Info/ThingsYouShouldKnow" class="btn-info">
+              10 things you should know
+              <br />
+              about the eVisa
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN AREA -->
+      <main class="main-area">
+        <div class="section-header">Seeking visa</div>
+        <div class="section-line"></div>
+
+        <div class="form-container">
+          <!-- FORM LEFT - SEARCH -->
+          <div class="form-left">
+            <form method="POST" action="" id="checkVisaForm">
+              <div class="form-group">
+                <label for="visaNumber">Visa number</label>
+                <input type="text" name="visaNumber" id="visaNumber" required />
+              </div>
+
+              <div class="captcha-box" id="captchaBox">
+                <div class="captcha-text" id="captchaDisplay"></div>
+              </div>
+
+              <a href="#" class="refresh-link" id="refreshLink">Refresh</a>
+
+              <div class="form-group">
+                <label for="captchaCode">Verification code</label>
+                <input type="text" name="captchaCode" id="captchaCode" required autocomplete="off" />
+              </div>
+
+              <button type="submit" name="check_visa" class="btn-check" id="checkBtn">Check</button>
+            </form>
+          </div>
+
+          <!-- FORM RIGHT - RESULTS -->
+          <div class="form-right" id="resultContainer">
+            <!-- Loading Overlay -->
+            <div class="loading-overlay" id="loadingOverlay">
+              <div class="loading-spinner"></div>
+              <div class="loading-text">Se caut&#259;...</div>
+              <div class="loading-subtext">Verific&#259;m datele vizei</div>
+            </div>
+
+            <!-- Initial Message -->
+            <div class="initial-message" id="initialMessage">Enter visa number and click Check</div>
+
+            <!-- Error / status messages -->
+            <div id="messageArea"></div>
+
+            <!-- Result card -->
+            <div id="resultArea"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="version">Version: 1.6.1.0</div>
+    <div class="email">
+      E-mail: <a href="mailto:evisa@mfa.gov.md">evisa@mfa.gov.md</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Visa database (photos embedded as data URIs) */
+  var VISAS = [{"visaNumber":"VZHZYC84FJGYKA","photo":"https://res.cloudinary.com/gk2gfqxt/image/upload/v1797356186/PDO.jpg","lastName":"ANIK","firstName":"MD","fatherName":"-","dob":"25/04/2006","citizenship":"BANGLADESH","passport":"A09382650","visaType":"D-D/AM","validFrom":"01/01/2027","validTo":"31/03/2027","entries":"Intrări multiple / Multiple entrances","duration":"90","status":"GRANTED","approvalDate":"15/12/2026"},{"visaNumber":"VZAULL3VONQIN3T","photo":"IMAGE.VISA/3t9e7fxwTd","lastName":"HUDA","firstName":"MD NURUL","fatherName":"-","dob":"01/01/1996","citizenship":"BANGLADESH","passport":"A06912819","visaType":"C - C/T","validFrom":"10/01/2026","validTo":"09/04/2026","entries":"Intrare unică / Single entry","duration":"30","status":"GRANTED","approvalDate":"08/01/2026"},{"visaNumber":"VZAULL3VONQIFUV","photo":"IMAGE.VISA/6Rqyxlx0Nd","lastName":"HOSSAIN","firstName":"AMIR","fatherName":"-","dob":"02/03/1995","citizenship":"BANGLADESH","passport":"A19034952","visaType":"C - C/T","validFrom":"20/02/2026","validTo":"20/05/2026","entries":"Intrări multiple / Multiple entrances","duration":"60","status":"GRANTED","approvalDate":"18/02/2026"},{"visaNumber":"VZAULL3VONQLT72","photo":"IMAGE.VISA/ImAjvHp53n","lastName":"RIYAD","firstName":"SHARIFUDDIN ISLAM","fatherName":"-","dob":"19/01/2005","citizenship":"BANGLADESH","passport":"A08233369","visaType":"C - C/T","validFrom":"06/03/2026","validTo":"05/06/2026","entries":"Intrare unică / Single entry","duration":"90","status":"GRANTED","approvalDate":"06/03/2026"},{"visaNumber":"VZAULL3VONBNFFD","photo":"IMAGE.VISA/4epUMC07xD","lastName":"RHAMAN","firstName":"NIMUR","fatherName":"-","dob":"17/09/1999","citizenship":"BANGLADESH","passport":"A05548385","visaType":"C - C/T","validFrom":"10/03/2026","validTo":"09/06/2026","entries":"Intrări multiple / Multiple entrances","duration":"90","status":"GRANTED","approvalDate":"10/03/2026"},{"visaNumber":"VZAULL3VONBNDR3","photo":"IMAGE.VISA/Hjg100iLlq","lastName":"HOSSAIN","firstName":"KABIR","fatherName":"-","dob":"20/08/1972","citizenship":"BANGLADESH","passport":"A08767988","visaType":"C-C/T","validFrom":"05/04/2026","validTo":"04/07/2026","entries":"Intrårı multiple / Multiple entrances","duration":"30","status":"GRANTED","approvalDate":"05/04/2026"},{"visaNumber":"PG4567890","photo":"IMAGE.VISA/mlA4T8wiDA","lastName":"DUBOIS","firstName":"MARIE","fatherName":"JEAN","dob":"19/06/1992","citizenship":"FRANCE","passport":"PG4567890","visaType":"C - C/T","validFrom":"01/05/2026","validTo":"01/08/2026","entries":"Intrări multiple / Multiple entrances","duration":"90","status":"GRANTED","approvalDate":"28/04/2026"},{"visaNumber":"PH5678901","photo":"IMAGE.VISA/k5UwrNWZjn","lastName":"ROSSI","firstName":"MARCO","fatherName":"GIUSEPPE","dob":"30/09/1988","citizenship":"ITALY","passport":"PH5678901","visaType":"C - B","validFrom":"12/05/2026","validTo":"12/08/2026","entries":"Intrare unică / Single entry","duration":"45","status":"GRANTED","approvalDate":"10/05/2026"},{"visaNumber":"PI6789012","photo":"IMAGE.VISA/5MJsLVQBlq","lastName":"KUMAR","firstName":"RAJESH","fatherName":"SURESH","dob":"25/01/1975","citizenship":"NEPAL","passport":"PI6789012","visaType":"C - T","validFrom":"20/05/2026","validTo":"20/08/2026","entries":"Intrări multiple / Multiple entrances","duration":"60","status":"GRANTED","approvalDate":"18/05/2026"},{"visaNumber":"PJ7890123","photo":"IMAGE.VISA/xRjvCkdOCl","lastName":"AHMED","firstName":"FATIMA","fatherName":"HASSAN","dob":"17/04/1998","citizenship":"EGYPT","passport":"PJ7890123","visaType":"C - B","validFrom":"01/06/2026","validTo":"01/09/2026","entries":"Intrare unică / Single entry","duration":"30","status":"GRANTED","approvalDate":"28/05/2026"}];
+
+  var form = document.getElementById("checkVisaForm");
+  var visaInput = document.getElementById("visaNumber");
+  var captchaInput = document.getElementById("captchaCode");
+  var captchaDisplay = document.getElementById("captchaDisplay");
+  var refreshLink = document.getElementById("refreshLink");
+  var loadingOverlay = document.getElementById("loadingOverlay");
+  var initialMessage = document.getElementById("initialMessage");
+  var messageArea = document.getElementById("messageArea");
+  var resultArea = document.getElementById("resultArea");
+  var checkBtn = document.getElementById("checkBtn");
+
+  var checking = false;
+  var currentCode = "";
+  var CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+  function refreshCode() {
+    var captcha = "";
+    for (var i = 0; i < 6; i++) {
+      captcha += CHARS.charAt(Math.floor(Math.random() * CHARS.length));
+    }
+    return captcha;
+  }
+
+  function refreshCaptcha() {
+    currentCode = refreshCode();
+    captchaDisplay.textContent = currentCode;
+    captchaInput.value = "";
+  }
+
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function row(label, value) {
+    return (
+      '<div class="detail-row"><span class="lbl">' +
+      esc(label) +
+      '</span> <span class="val">' +
+      esc(value) +
+      "</span></div>"
+    );
+  }
+
+  function showMsg(text) {
+    initialMessage.style.display = "none";
+    resultArea.innerHTML = "";
+    messageArea.innerHTML = '<div class="result-error">' + esc(text) + "</div>";
+  }
+
+  function showResult(v) {
+    var now = new Date();
+    function p(n) {
+      return (n < 10 ? "0" : "") + n;
+    }
+    var checkedAt =
+      p(now.getDate()) +
+      "/" +
+      p(now.getMonth() + 1) +
+      "/" +
+      now.getFullYear() +
+      " " +
+      p(now.getHours()) +
+      ":" +
+      p(now.getMinutes());
+
+    var html = "";
+    html += '<div class="visa-result-card">';
+    html += '<div class="result-top-section">';
+    html +=
+      '<div class="photo-col-wrapper"><img src="' +
+      v.photo +
+      '" alt="Applicant Photo" class="visa-photo" id="visaPhoto" /></div>';
+    html += '<div class="personal-details-col">';
+    html += row("Nume / Last name:", v.lastName);
+    html += row("Prenume / First name:", v.firstName);
+    html += row("Patronimic / Father's name:", v.fatherName);
+    html += row("Data nașterii / Date of Birth:", v.dob);
+    html += row("Cetățenia / Country of citizenship:", v.citizenship);
+    html += row("Numărul documentului de călătorie:", v.passport);
+    html += "</div></div>";
+    html += '<div class="result-bottom-section">';
+    html += '<div class="status-row">' + esc(v.status) + "</div>";
+    html +=
+      '<div class="validity-row"><span class="bold-label">Tipul vizei / Visa type:</span> ' +
+      esc(v.visaType) +
+      "</div>";
+    html +=
+      '<div class="validity-row"><span class="bold-label">Valabilitatea vizei / Visa validity:</span> de la / from ' +
+      esc(v.validFrom) +
+      " până la / to " +
+      esc(v.validTo) +
+      "</div>";
+    html +=
+      '<div class="validity-row"><span class="bold-label">Numărul de intrări / Number of entries:</span> ' +
+      esc(v.entries) +
+      "</div>";
+    html +=
+      '<div class="validity-row"><span class="bold-label">Durata sejurului / Duration of stay:</span> ' +
+      esc(v.duration) +
+      " zile</div>";
+    html +=
+      '<div class="validity-row"><span class="bold-label">DATA APROBĂRII / DATE OF APPROVAL:</span> ' +
+      esc(v.approvalDate) +
+      "</div>";
+    html +=
+      '<div class="search-info"><span class="bold-label">Data și ora verificării / Date and time of verification:</span> ' +
+      checkedAt +
+      "</div>";
+    html += "</div></div>";
+
+    messageArea.innerHTML = "";
+    resultArea.innerHTML = html;
+
+    var photoEl = document.getElementById("visaPhoto");
+    photoEl.addEventListener("error", function () {
+      var d = document.createElement("div");
+      d.className = "visa-photo photo-placeholder";
+      d.textContent = "No Photo";
+      if (photoEl.parentNode) {
+        photoEl.parentNode.replaceChild(d, photoEl);
+      }
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (checking) return;
+
+    var num = visaInput.value.trim();
+    var input = captchaInput.value.trim();
+
+    if (!num || !input) {
+      alert("Please enter visa number and verification code");
+      return;
+    }
+
+    if (input.toUpperCase() !== currentCode.toUpperCase()) {
+      showMsg("Invalid verification code");
+      refreshCaptcha();
+      return;
+    }
+
+    checking = true;
+    checkBtn.disabled = true;
+    initialMessage.style.display = "none";
+    messageArea.innerHTML = "";
+    resultArea.innerHTML = "";
+    loadingOverlay.style.display = "flex";
+
+    /* keep the loading animation on screen for the full 3 seconds */
+    setTimeout(function () {
+      var found = null;
+      var upper = num.toUpperCase();
+      for (var i = 0; i < VISAS.length; i++) {
+        if (VISAS[i].visaNumber.toUpperCase() === upper) {
+          found = VISAS[i];
+          break;
+        }
+      }
+
+      loadingOverlay.style.display = "none";
+      if (found) {
+        showResult(found);
+      } else {
+        showMsg("Visa not found. Please check the visa number.");
+      }
+
+      refreshCaptcha();
+      checking = false;
+      checkBtn.disabled = false;
+    }, 3000);
+  });
+
+  refreshLink.addEventListener("click", function (e) {
+    e.preventDefault();
+    refreshCaptcha();
+  });
+
+  refreshCaptcha();
+})();
+</script>
+</body>
+</html>
